@@ -1,0 +1,13 @@
+{% extends 'main.html'%}
+
+{% block content%}
+<form method = 'post' action = ''
+onclick = "Are u sure about this" onsubmit = "You have deleted the message successfully"> 
+    {% csrf_token %}
+    waana delete the message?
+    <br>
+    <a href = "{{request.META.HTTP_REFERER}}">Go back</a>
+    <input type = "submit" value = "Delete"/> <!--This is needed for the submit button-->
+    <!-- A SUBMIT BUTTON Ewith a SUBMIT word written over it.-->
+</form>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "main.html" %} <!--This basically is the child cotent -->
+
+{% block content%}
+
+<style>
+    .room-container{
+    display:grid;
+    grid-template-columns: 3fr 1fr;
+}
+</style>
+
+<div class="room-container">
+    <div>
+        <h1>{{room.room_name}} </h1>
+        <br>
+
+        <h3>{{room.description}}</h3>
+
+        <form action="" method="post">
+            {% csrf_token %} <!--This is a security feature to prevent cross site request forgery-->
+            <input type="text" name="body" placeholder="start chat">
+        </form>
+
+        <div>
+        {% for message in room_messages %}
+            <div>
+                <pre>
+                    <h3>{{ message.user }}</h3> <i>{{ message }}</i>
+
+<a href='{%url "delete-message" message.id %}'>Delete</a>       <small style="font-size: 10px">on {{ message.created|timesince}} ago</small>
+                    
+               </pre>
+            </div>
+            <hr>
+        {% endfor %}
+        </div>
+    </div>
+
+    <div class="room-participants">
+    <h1>Participants</h1>
+    {% for participant in participants%}
+    <div> <strong><a href='{% url "profile-page" participant.id %}'>{{participant.username}}</a></strong>
+    </div>
+    <hr>
+    {%endfor%}
+    </div>
+</div>
+{% endblock%}

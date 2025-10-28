@@ -1,0 +1,193 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: #000;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        
+    }
+
+    .login-container {
+        background-color: transparent;
+        padding: 10px;
+        border-radius: 8px;
+        width: 400px;
+        backdrop-filter: blur(5px);
+        margin-left: 550px
+    }
+
+    .login-heading {
+        color: #fff;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+    
+    .input-group label {
+        display: block;
+        color: #ddd;
+        margin-bottom: 0.5rem;
+    }
+    
+    .input-group input {
+        width: 370px;
+        padding: 0.8rem;
+        background-color: white;
+        color: #1ED760;
+        border: none;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+    
+    /* Glowing effect on hover and focus */
+    .input-group input:hover,
+    .input-group input:focus {
+        outline: none;
+        border-color: #1ED760;
+        box-shadow: 0 0 12px rgba(30, 215, 96, 0.75);
+    }
+    @keyframes neonGlow {
+        0% {
+            box-shadow: 0 0 5px rgba(30, 215, 96, 0.5);
+        }
+        50% {
+            box-shadow: 0 0 20px rgba(30, 215, 96, 0.9);
+        }
+        100% {
+            box-shadow: 0 0 5px rgba(30, 215, 96, 0.5);
+        }
+    }
+    
+    .input-group input:hover,
+    .input-group input:focus {
+        animation: neonGlow 1.5s infinite alternate;
+    }
+    
+
+    .btn {
+        width: 100%;
+        padding: 0.8rem;
+        background-color: #1ED760;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+        border-style: solid;
+        border-color: white;
+    }
+
+
+    .alert-danger {
+        background-color: #ffebee;
+        color: #b71c1c;
+        padding: 10px;
+        border-radius: 4px;
+      }
+      .alert-success {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        padding: 10px;
+        border-radius: 4px;
+      }
+
+
+    
+</style>
+
+<div class="login-container">
+    <div>
+        <h2 class="login-heading" style="display: inline-block; margin-left: 100px;">Create</h2>
+        <h2 style="display: inline-block; color: #1ED769; margin: 0;">Account</h2>
+    </div style="margin-bottom: 0px ; display: flex; justify-content:center">
+
+{% comment %}
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endcomment %}
+
+
+      
+<form method="post" action="">
+    {% csrf_token %}
+  
+    <!-- Display error/success messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  
+  <!-- Name Field (prefilled on error) -->
+<div class="input-group">
+    <label for="name">Name:</label>
+    <input 
+      type="text" 
+      id="name" 
+      name="name" 
+      placeholder="e.g., dennis" 
+      value="{{ form_data.name}}"  
+      required
+    >
+  </div>
+  
+  <!-- Email Field (prefilled on error) -->
+  <div class="input-group">
+    <label for="email">Email:</label>
+    <input 
+      type="email"  
+      id="email" 
+      name="email" 
+      placeholder="e.g., dennis@example.com" 
+      value="{{ form_data.email}}"  
+      required
+    >
+  </div>
+  
+  <!-- Password Field (never prefilled for security) -->
+  <div class="input-group">
+    <label for="password">Password:</label>
+    <input 
+      type="password" 
+      id="password" 
+      name="password" 
+      placeholder="••••••••" 
+      required
+    >
+  </div>
+  
+  
+    <input type="submit" value="Submit" class="btn">
+  
+    <!-- "Already have an account?" link -->
+    <div style="margin-top: 5px; padding-left: 45px">
+      <p style="color: white; display: inline-block; margin-right: 10px;">
+        Already have an account?
+      </p>
+      <a href='{% url "login" %}' style="display: inline-block; margin: 0; color: white; text-decoration: none;">
+        Login
+      </a>
+    </div>
+  </form>
+
+{% endblock %}
